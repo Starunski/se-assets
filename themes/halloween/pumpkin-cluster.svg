@@ -1,0 +1,93 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 56 40" width="56" height="40">
+  <defs>
+    <filter id="glow0" x="-60%" y="-60%" width="220%" height="220%">
+      <feGaussianBlur stdDeviation="1.8" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <filter id="glow1" x="-60%" y="-60%" width="220%" height="220%">
+      <feGaussianBlur stdDeviation="2.4" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <filter id="glow2" x="-60%" y="-60%" width="220%" height="220%">
+      <feGaussianBlur stdDeviation="1.5" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+
+  <!--
+    3-pumpkin cluster matching Claude Design halloween-overlay.jsx:
+      Item 0: x=0, y=10, size=18, rotation=-18  dur=2.6s delay=0s
+      Item 1: x=17, y=-2, size=26, rotation=8   dur=3.0s delay=0.3s  (dominant)
+      Item 2: x=35, y=12, size=15, rotation=22  dur=3.4s delay=0.6s
+
+    Each pumpkin is the simple icon from halloween-icons.jsx:
+    viewBox 0 0 24 24 — stem rect + 3 ellipse lobes + 2 rib lines
+    Scaled to `size` pixels, positioned at (x, y), rotated `rotation` degrees.
+  -->
+
+  <!-- Pumpkin 0: size=18, positioned at (0,10), rotated -18° -->
+  <g transform="translate(0, 10)">
+    <animateTransform attributeName="transform" type="translate"
+      values="0,10; 0,6; 0,10" dur="2.6s" begin="0s"
+      repeatCount="indefinite" calcMode="spline"
+      keySplines="0.4 0 0.6 1; 0.4 0 0.6 1"
+      additive="replace"/>
+    <g transform="rotate(-18, 9, 9)" filter="url(#glow0)">
+      <!-- stem -->
+      <rect x="8.25" y="1.875" width="1.5" height="3.15" rx="0.75" fill="#4a2a08"/>
+      <!-- lobes -->
+      <ellipse cx="5.4" cy="10.5" rx="3.75" ry="4.95" fill="#FF8C2A"/>
+      <ellipse cx="12.6" cy="10.5" rx="3.75" ry="4.95" fill="#FF8C2A"/>
+      <ellipse cx="9" cy="10.5" rx="4.8" ry="5.4" fill="#FF8C2A"/>
+      <!-- ribs -->
+      <g stroke="rgba(120,45,0,.45)" stroke-width="0.675" fill="none">
+        <path d="M6.75 6.9C6 8.25 6 12.75 6.75 14.1"/>
+        <path d="M11.25 6.9C12 8.25 12 12.75 11.25 14.1"/>
+      </g>
+    </g>
+  </g>
+
+  <!-- Pumpkin 1: size=26, positioned at (17,-2), rotated 8° — dominant center -->
+  <g transform="translate(17, -2)">
+    <animateTransform attributeName="transform" type="translate"
+      values="17,-2; 17,-6; 17,-2" dur="3.0s" begin="0.3s"
+      repeatCount="indefinite" calcMode="spline"
+      keySplines="0.4 0 0.6 1; 0.4 0 0.6 1"
+      additive="replace"/>
+    <g transform="rotate(8, 13, 13)" filter="url(#glow1)">
+      <!-- stem -->
+      <rect x="11.917" y="2.708" width="2.167" height="4.55" rx="1.083" fill="#4a2a08"/>
+      <!-- lobes -->
+      <ellipse cx="7.8" cy="15.17" rx="5.417" ry="7.15" fill="#FF8C2A"/>
+      <ellipse cx="18.2" cy="15.17" rx="5.417" ry="7.15" fill="#FF8C2A"/>
+      <ellipse cx="13" cy="15.17" rx="6.933" ry="7.8" fill="#FF8C2A"/>
+      <!-- ribs -->
+      <g stroke="rgba(120,45,0,.45)" stroke-width="0.975" fill="none">
+        <path d="M9.75 9.97C8.67 11.92 8.67 18.42 9.75 20.37"/>
+        <path d="M16.25 9.97C17.33 11.92 17.33 18.42 16.25 20.37"/>
+      </g>
+    </g>
+  </g>
+
+  <!-- Pumpkin 2: size=15, positioned at (35,12), rotated 22° -->
+  <g transform="translate(35, 12)">
+    <animateTransform attributeName="transform" type="translate"
+      values="35,12; 35,8; 35,12" dur="3.4s" begin="0.6s"
+      repeatCount="indefinite" calcMode="spline"
+      keySplines="0.4 0 0.6 1; 0.4 0 0.6 1"
+      additive="replace"/>
+    <g transform="rotate(22, 7.5, 7.5)" filter="url(#glow2)">
+      <!-- stem -->
+      <rect x="6.875" y="1.5625" width="1.25" height="2.625" rx="0.625" fill="#4a2a08"/>
+      <!-- lobes -->
+      <ellipse cx="4.5" cy="8.75" rx="3.125" ry="4.125" fill="#FF8C2A"/>
+      <ellipse cx="10.5" cy="8.75" rx="3.125" ry="4.125" fill="#FF8C2A"/>
+      <ellipse cx="7.5" cy="8.75" rx="4" ry="4.5" fill="#FF8C2A"/>
+      <!-- ribs -->
+      <g stroke="rgba(120,45,0,.45)" stroke-width="0.5625" fill="none">
+        <path d="M5.625 5.75C5.0 6.875 5.0 10.875 5.625 11.875"/>
+        <path d="M9.375 5.75C10.0 6.875 10.0 10.875 9.375 11.875"/>
+      </g>
+    </g>
+  </g>
+</svg>

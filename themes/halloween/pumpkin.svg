@@ -1,0 +1,101 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" width="200" height="200">
+  <defs>
+    <filter id="glow" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="3" result="blur"/>
+      <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <filter id="glow-strong" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="5" result="blur"/>
+      <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+
+  <!-- Whole group bobs gently -->
+  <g transform-origin="100 160">
+    <animateTransform attributeName="transform" type="rotate"
+      values="-4;4;-4" dur="3.2s" repeatCount="indefinite"
+      additive="sum" calcMode="spline"
+      keySplines="0.4 0 0.6 1; 0.4 0 0.6 1"/>
+
+    <!-- Stem -->
+    <rect x="93" y="38" width="14" height="28" rx="6" fill="#4a2a08" filter="url(#glow)">
+      <animateTransform attributeName="transform" type="rotate"
+        values="4;-4;4" dur="3.2s" repeatCount="indefinite"
+        calcMode="spline" keySplines="0.4 0 0.6 1; 0.4 0 0.6 1"
+        additive="sum" transform-origin="100 38"/>
+    </rect>
+
+    <!-- Leaf on stem -->
+    <path d="M98 48 Q78 38 70 52 Q85 56 98 52Z" fill="#5a8a1a" opacity="0.75">
+      <animateTransform attributeName="transform" type="rotate"
+        values="0;6;0" dur="3.8s" repeatCount="indefinite"
+        calcMode="spline" keySplines="0.4 0 0.6 1; 0.4 0 0.6 1"
+        additive="sum" transform-origin="98 50"/>
+    </path>
+
+    <!-- Pumpkin body — three overlapping lobes -->
+    <g filter="url(#glow)">
+      <!-- left lobe -->
+      <ellipse cx="68" cy="118" rx="36" ry="46" fill="#FF6B00"/>
+      <!-- right lobe -->
+      <ellipse cx="132" cy="118" rx="36" ry="46" fill="#FF6B00"/>
+      <!-- center lobe (largest) -->
+      <ellipse cx="100" cy="115" rx="46" ry="50" fill="#FF7A1A"/>
+    </g>
+
+    <!-- Rib lines -->
+    <g stroke="rgba(140,50,0,0.5)" stroke-width="1.5" fill="none">
+      <path d="M72 76 Q62 100 72 144"/>
+      <path d="M128 76 Q138 100 128 144"/>
+    </g>
+
+    <!-- Carved face glow (inner light) -->
+    <g filter="url(#glow-strong)" opacity="0.85">
+      <!-- left eye triangle -->
+      <path d="M78 104 L90 96 L90 112 Z" fill="#fff8e0"/>
+      <!-- right eye triangle (mirrored) -->
+      <path d="M122 104 L110 96 L110 112 Z" fill="#fff8e0"/>
+      <!-- mouth -->
+      <path d="M80 126 L88 118 L92 123 L100 116 L108 123 L112 118 L120 126 Q100 140 80 126 Z" fill="#fff8e0"/>
+    </g>
+
+    <!-- Carved face (dark cutouts) -->
+    <g fill="#1a0a02">
+      <!-- left eye -->
+      <path d="M80 103 L90 96 L90 110 Z"/>
+      <!-- right eye -->
+      <path d="M120 103 L110 96 L110 110 Z"/>
+      <!-- mouth teeth -->
+      <path d="M82 124 L88 118 L91 122 L100 116 L109 122 L112 118 L118 124 Q100 137 82 124 Z"/>
+    </g>
+
+    <!-- Small bat silhouette above pumpkin -->
+    <g transform="translate(100, 20)" opacity="0.6" filter="url(#glow)">
+      <animateTransform attributeName="transform" type="translate"
+        values="100,22; 100,17; 100,22" dur="2.1s" repeatCount="indefinite"
+        calcMode="spline" keySplines="0.4 0 0.6 1; 0.4 0 0.6 1"/>
+      <!-- bat body -->
+      <ellipse cx="0" cy="0" rx="5" ry="7" fill="#c98bff"/>
+      <!-- left wing -->
+      <path d="M-5 -2 L-22 -10 L-18 -2 L-24 4 L-12 0 Z" fill="#c98bff"/>
+      <!-- right wing -->
+      <path d="M5 -2 L22 -10 L18 -2 L24 4 L12 0 Z" fill="#c98bff"/>
+    </g>
+
+    <!-- Sparkle dots around pumpkin -->
+    <g fill="#FFD080" opacity="0.7">
+      <circle cx="44" cy="88" r="2.5">
+        <animate attributeName="opacity" values="0.7;0.1;0.7" dur="1.8s" repeatCount="indefinite"/>
+      </circle>
+      <circle cx="158" cy="92" r="2">
+        <animate attributeName="opacity" values="0.1;0.8;0.1" dur="2.3s" repeatCount="indefinite"/>
+      </circle>
+      <circle cx="52" cy="148" r="1.8">
+        <animate attributeName="opacity" values="0.6;0.1;0.6" dur="1.5s" repeatCount="indefinite"/>
+      </circle>
+      <circle cx="148" cy="152" r="2.2">
+        <animate attributeName="opacity" values="0.1;0.7;0.1" dur="2.6s" repeatCount="indefinite"/>
+      </circle>
+    </g>
+  </g>
+</svg>
